@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "vertica-mcp": {
+      "command": "/home/wk-12195/Fatima/August/querybot_insightGenie_integration/.venv/bin/python",
+      "args": ["-m", "app.stdio_entry"],
+      "cwd": "/home/wk-12195/Fatima/August/querybot_insightGenie_integration",
+      "env": { 
+        "PYTHONPATH": "/home/wk-12195/Fatima/August/querybot_insightGenie_integration"
+      }
+    },
+    "dashboard-mcp": {
+      "command": "/home/wk-12195/Fatima/August/querybot_insightGenie_integration/.venv/bin/python",
+      "args": ["-m", "app.dashboard_stdio_entry"],
+      "cwd": "/home/wk-12195/Fatima/August/querybot_insightGenie_integration",
+      "env": { 
+        "PYTHONPATH": "/home/wk-12195/Fatima/August/querybot_insightGenie_integration"
+      }
+    }
+  }
+}
