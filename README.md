@@ -7,6 +7,20 @@ This project integrates a dashboard visual insights generator with a Model Conte
 - Configurable via environment variables
 - Pydantic models for input/output
 
+## Example Usage (Claude Dual Server)
+
+The recommended way to run with Claude is to use the dual server configuration:
+
+```
+See example_usage/example_config_dual_servers.json
+```
+
+This file configures two MCP servers:
+- `vertica-mcp`: for Vertica database queries
+- `dashboard-mcp`: for dashboard/visual insights
+
+Each server is started with its own entry point and environment. Adjust the paths as needed for your environment.
+
 ## Quick Start
 1. Install dependencies: `pip install -r requirements.txt`
 2. Configure environment variables in `.env` or via `app/config.py`
