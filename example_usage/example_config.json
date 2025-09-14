@@ -1,11 +1,11 @@
 {
   "mcpServers": {
     "vertica-mcp": {
-      "command": "/home/wk-12195/Fatima/August/querybot_insightGenie_integration/.venv/bin/python",
+      "command": "D:/DPWORLD/querybot_insights_mcp/query-bot-dashboard-mcp-server/.venv/Scripts/python.exe",
       "args": ["-m", "app.stdio_entry"],
-      "cwd": "/home/wk-12195/Fatima/August/querybot_insightGenie_integration",
-      "env": { 
-        "PYTHONPATH": "/home/wk-12195/Fatima/August/querybot_insightGenie_integration"
+      "cwd": "D:/DPWORLD/querybot_insights_mcp/query-bot-dashboard-mcp-server",
+      "env": {
+        "PYTHONPATH": "D:/DPWORLD/querybot_insights_mcp/query-bot-dashboard-mcp-server"
       }
     }
   }

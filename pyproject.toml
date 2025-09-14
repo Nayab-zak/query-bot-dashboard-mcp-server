@@ -1,7 +1,7 @@
 [project]
 name = "querybot-insight-ginie-v3"
 version = "0.3.0"
-description = "Robust MCP server for Vertica (read-only) and for insightGenie. Stdio-first for Claude Desktop; optional HTTP/SSE + REST.
+description = "Robust MCP server for Vertica (read-only) and for insightGenie. Stdio-first for Claude Desktop; optional HTTP/SSE + REST."
 dependencies = [
     "mcp[cli]",
     "fastapi>=0.112",

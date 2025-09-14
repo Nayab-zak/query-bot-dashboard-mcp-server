@@ -29,6 +29,7 @@ class VisualInsightsOut(BaseModel):
     status: str
     dashboard_url: Optional[str] = None
     detail: Optional[str] = None
+    guidance: Optional[str] = None  # New field for user guidance
 
 
 def register_dashboard_tools(mcp):
@@ -45,7 +46,7 @@ def register_dashboard_tools(mcp):
         webhook = getattr(settings, "DASHBOARD_WEBHOOK_URL", None)
         if not webhook:
             logger.error("DASHBOARD_WEBHOOK_URL not configured")
-            return VisualInsightsOut(status="error: DASHBOARD_WEBHOOK_URL not configured")
+            return VisualInsightsOut(status="error: DASHBOARD_WEBHOOK_URL not configured", guidance="Please contact your administrator to configure the dashboard webhook.")
 
         correlation_id = str(uuid.uuid4())
         data: Dict[str, Any] = {
@@ -93,7 +94,8 @@ def register_dashboard_tools(mcp):
                 return VisualInsightsOut(
                     status="submitted",
                     dashboard_url=constructed,
-                    detail=f"webhook timeout after {timeout_s}s; returned constructed URL"
+                    detail=f"webhook timeout after {timeout_s}s; returned constructed URL",
+                    guidance=f"Open this link in your browser to view the dashboard: {constructed}"
                 )
             return VisualInsightsOut(status=f"error: ReadTimeout after {timeout_s}s")
         except httpx.RequestError as e:
@@ -104,7 +106,8 @@ def register_dashboard_tools(mcp):
                 return VisualInsightsOut(
                     status="submitted",
                     dashboard_url=constructed,
-                    detail=f"webhook error: {e.__class__.__name__}; returned constructed URL"
+                    detail=f"webhook error: {e.__class__.__name__}; returned constructed URL",
+                    guidance=f"Open this link in your browser to view the dashboard: {constructed}"
                 )
             return VisualInsightsOut(status=f"error: {e.__class__.__name__}: {e}")
 
@@ -132,7 +135,8 @@ def register_dashboard_tools(mcp):
             return VisualInsightsOut(
                 status=status,
                 dashboard_url=url,
-                detail=url or body.get("message") or body.get("raw")
+                detail=url or body.get("message") or body.get("raw"),
+                guidance=f"Open this link in your browser to view the dashboard: {url}" if url else None
             )
 
         # Non-2xx response
@@ -143,7 +147,8 @@ def register_dashboard_tools(mcp):
             return VisualInsightsOut(
                 status="submitted",
                 dashboard_url=constructed,
-                detail=detail
+                detail=detail,
+                guidance=f"Open this link in your browser to view the dashboard: {constructed}"
             )
         logger.error(f"Non-2xx response, no constructed URL: {detail}")
         return VisualInsightsOut(status=f"error: {detail}")
